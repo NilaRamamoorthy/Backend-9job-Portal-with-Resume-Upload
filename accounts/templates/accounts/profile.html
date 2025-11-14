@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+<h2>Profile</h2>
+<p>Username: {{ profile.user.username }}</p>
+<p>Role: {{ profile.role }}</p>
+{% if profile.role == 'employer' %}
+<p>Company: {{ profile.company_name }}</p>
+{% endif %}
+
+{% if profile.role == 'job_seeker' %}
+<h3>Upload Resume</h3>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Upload</button>
+</form>
+
+<h3>Your Resumes</h3>
+<ul>
+    {% for resume in resumes %}
+    <li><a href="{{ resume.file.url }}">{{ resume.file.name }}</a></li>
+    {% empty %}
+    <li>No resumes uploaded yet.</li>
+    {% endfor %}
+</ul>
+{% endif %}

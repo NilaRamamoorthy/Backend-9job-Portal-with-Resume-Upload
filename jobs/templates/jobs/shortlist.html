@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Update Application{% endblock %}
+{% block content %}
+<h2>Update Application - {{ application.applicant.user.username }}</h2>
+<p>Job: {{ application.job.title }}</p>
+<p>Email: {{ application.applicant.user.email }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Status:</label>
+        <select name="status" class="form-select">
+            <option value="applied" {% if application.status == 'applied' %}selected{% endif %}>Applied</option>
+            <option value="shortlisted" {% if application.status == 'shortlisted' %}selected{% endif %}>Shortlisted</option>
+            <option value="rejected" {% if application.status == 'rejected' %}selected{% endif %}>Rejected</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Interview Date:</label>
+        <input type="datetime-local" name="interview_date" value="{{ application.interview_date|date:'Y-m-d\TH:i' }}" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">Update & Send Mail</button>
+</form>
+
+<p class="mt-3"><a href="{% url 'view_applicants' application.job.id %}" class="btn btn-secondary">Back</a></p>
+{% endblock %}

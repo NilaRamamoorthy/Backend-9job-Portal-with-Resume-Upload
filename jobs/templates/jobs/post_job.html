@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Post Job{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Post a New Job</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Post Job</button>
+    </form>
+</div>
+{% endblock %}
